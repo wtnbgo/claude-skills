@@ -75,10 +75,21 @@ bash から呼ぶときのクォートなど、Windows 固有のハマりどこ�
 リポジトリごとの既定スペース・プロジェクトは `<repo>/.claude/backlog.json` に書けます
 (API キーはここには書きません)。
 
+### azure-code-signing — Azure Artifact Signing でのコード署名
+
+Windows の exe / dll / インストーラに、[Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/)
+(旧 Trusted Signing) で Authenticode 署名を付ける手順。証明書を手元に置かずに署名できます。
+
+署名アカウントと本人確認の準備、手元での署名と検証、GitHub Actions のリリースへの組み込み
+(OIDC で長期の鍵を置かず、承認を通ったときだけ署名する形)、失敗したときの見どころ、止め方までを
+カバーします。同梱の `scripts/sign_windows.py` (Python 標準ライブラリのみ) が署名・検証・
+signtool 用 dlib の取得を担当し、CI で使うときは対象のリポジトリに写して使います。
+
 ## 動作環境
 
 Windows を前提としています。`appctl` は PowerShell の `Start-Process` / `Get-Process` を、
 `msys2` は MSYS2 の導入を、`ghidra` は Ghidra 12 と JDK 21 を使います。
+`azure-code-signing` は Windows SDK の signtool・Azure CLI・Python 3 を使います。
 `backlog` だけは Python 3 があればプラットフォームを問いません。
 
 ## ライセンス
